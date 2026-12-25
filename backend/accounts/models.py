@@ -58,3 +58,28 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return f"{self.full_name} ({self.roll_number})"
+    
+
+class StudentRecord(models.Model):
+    roll_number = models.CharField(max_length=20, unique=True)
+    full_name = models.CharField(max_length=100)
+    email = models.EmailField()
+    gender = models.CharField(max_length=1, choices=User.Gender.choices)
+
+    def save(self, *args, **kwargs):
+        self.roll_number = self.roll_number.strip().upper()
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.roll_number} - {self.full_name}"
+
+
+class EmailOTP(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="otps")
+    code_hash = models.CharField(max_length=128)
+    expires_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+
+    def __str__(self):
+        return f"OTP for {self.user.email}"
