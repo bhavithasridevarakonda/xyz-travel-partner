@@ -1,0 +1,12 @@
+# secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+
+# mobile
+node_modules/
+.expo/
